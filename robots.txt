@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://lucinhu19i.github.io/zh-fishgame-com/sitemap.xml

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>捕鱼游戏 · 查询与对照指南</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(145deg, #ffdbb5 0%, #ffb77a 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1rem;
+            line-height: 1.7;
+            color: #2c221a;
+        }
+
+        .page-card {
+            max-width: 820px;
+            width: 100%;
+            background: rgba(255, 250, 244, 0.92);
+            backdrop-filter: blur(4px);
+            border-radius: 40px;
+            padding: 2.5rem 2.2rem;
+            box-shadow: 0 25px 40px -15px rgba(140, 70, 20, 0.35);
+            margin-bottom: 2.5rem;
+            transition: box-shadow 0.2s ease;
+        }
+
+        .hero {
+            text-align: center;
+            padding-bottom: 2rem;
+            border-bottom: 2px dashed #f3d5b5;
+        }
+
+        .hero h1 {
+            font-size: 2.6rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: #7f4f2b;
+            background: linear-gradient(135deg, #9f5f2e, #b4723e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.75rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #6d4f34;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .hero .sub {
+            font-size: 1rem;
+            color: #8f6e4e;
+            border-radius: 60px;
+            background: #f6e5d1;
+            display: inline-block;
+            padding: 0.2rem 1.2rem;
+            margin-top: 1rem;
+        }
+
+        section {
+            margin: 2.2rem 0;
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #784e2b;
+            border-left: 5px solid #e09d6a;
+            padding-left: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.8rem;
+            margin: 1.6rem 0;
+        }
+
+        .card-item {
+            background: #fffbf5;
+            border-radius: 28px;
+            padding: 1.4rem 1.6rem;
+            box-shadow: 0 6px 14px rgba(158, 96, 34, 0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 22px rgba(130, 70, 23, 0.12);
+        }
+
+        .card-item h3 {
+            font-size: 1.25rem;
+            color: #8e5f34;
+            margin-bottom: 0.4rem;
+        }
+
+        .card-item p {
+            color: #4f3927;
+            font-size: 0.95rem;
+        }
+
+        .faq-list {
+            background: #fbf3ea;
+            border-radius: 28px;
+            padding: 1rem 1.8rem 1.6rem;
+        }
+
+        .faq-item {
+            padding: 0.7rem 0;
+            border-bottom: 1px solid #e7d6c2;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-q {
+            font-weight: 600;
+            color: #6b4326;
+            display: block;
+            margin-bottom: 0.15rem;
+        }
+
+        .faq-a {
+            color: #4f3927;
+            font-size: 0.95rem;
+        }
+
+        .btn-like-link {
+            display: inline-block;
+            background: #e09d6a;
+            color: white;
+            font-weight: 500;
+            padding: 0.5rem 2rem;
+            border-radius: 60px;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: background 0.25s, transform 0.15s;
+            box-shadow: 0 4px 10px rgba(185, 107, 38, 0.2);
+        }
+
+        .btn-like-link:hover {
+            background: #c9844e;
+            transform: scale(1.01);
+        }
+
+        .inline-sentence a {
+            color: #b9723a;
+            font-weight: 500;
+            text-decoration: none;
+            border-bottom: 2px solid #f3cca9;
+            transition: border-color 0.2s;
+        }
+
+        .inline-sentence a:hover {
+            border-color: #b9723a;
+        }
+
+        .bottom-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            justify-content: center;
+            margin: 2rem 0 0.5rem;
+        }
+
+        .bottom-links a {
+            background: transparent;
+            border: 2px solid #dba673;
+            color: #784e2b;
+            border-radius: 40px;
+            padding: 0.4rem 1.4rem;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .bottom-links a:hover {
+            background: #dba673;
+            color: #fff7ed;
+        }
+
+        .footnote {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #735c47;
+            margin-top: 2.5rem;
+            padding-top: 0.8rem;
+            border-top: 1px solid #decbb9;
+        }
+
+        @media (max-width: 640px) {
+            .page-card {
+                padding: 1.8rem 1.2rem;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .grid-2 {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+            .bottom-links {
+                gap: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-card">
+
+        <!-- hero 区 -->
+        <div class="hero">
+            <h1>🐟 捕鱼游戏 · 查与比</h1>
+            <p>从基础规则到常见术语，一条线索串起日常查询与对照阅读</p>
+            <span class="sub">知识型参考 · 延伸理解</span>
+        </div>
+
+        <!-- 查询对照区 —— 从日常检索切入 -->
+        <section>
+            <h2>📖 日常查询·对照</h2>
+            <p style="margin-bottom:1.2rem;">很多玩家把“<strong>捕鱼游戏</strong>”当作休闲检索词，想了解炮台倍率、鱼种分值、场景机制。下面整理了三组常见的对照维度，方便快速对比。</p>
+            <div class="grid-2">
+                <div class="card-item">
+                    <h3>⚙️ 炮倍 vs 鱼值</h3>
+                    <p>不同房间炮倍范围（0.1～1000）对应鱼种基础分值。日常查询时注意倍率上限与鱼王出现条件，避免误判收益区间。</p>
+                </div>
+                <div class="card-item">
+                    <h3>🌀 场景变换</h3>
+                    <p>深海、火山、冰窟…… 场景影响鱼群密度和特殊技能触发。对照不同版本，场景节奏常有差异，查询时留意版本号。</p>
+                </div>
+                <div class="card-item">
+                    <h3>🎯 技能与道具</h3>
+                    <p>冰冻、锁定、核弹、同屏雷电 —— 不同平台技能名称类似但效果不同。建议对照具体说明栏，减少混淆。</p>
+                </div>
+                <div class="card-item">
+                    <h3>📊 概率与返还</h3>
+                    <p>部分平台公布理论返还率（如 95%~98%），但实际体验区间受波动影响。查询时关注“概率公示”条目更为准确。</p>
+                </div>
+            </div>
+            <p class="inline-sentence" style="margin-top:0.8rem;">若想深入某一款具体的产品，可以搜索 <a href="https://zh-fishgame.com">捕鱼游戏</a> 来查阅历史版本对照表，里面整理了数十种游戏的炮倍、场景与特殊元素差异。</p>
+        </section>
+
+        <!-- 优势与延伸阅读区（说明区变体） -->
+        <section>
+            <h2>📌 延伸阅读 · 为什么需要对照</h2>
+            <p>同一名称的“捕鱼游戏”在不同平台有各自规则。比如“李逵捕鱼”和“深海狩猎”虽然都使用炮台发射，但鱼种速度、炸弹触发方式、奖池累积机制完全不同。通过日常查询和横向对比，你可以：</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin: 1.2rem 0;">
+                <span style="background:#f2deca; padding:0.3rem 1rem; border-radius:60px; font-size:0.9rem;">🔍 快速区分版本差异</span>
+                <span style="background:#f2deca; padding:0.3rem 1rem; border-radius:60px; font-size:0.9rem;">📎 避免误读活动规则</span>
+                <span style="background:#f2deca; padding:0.3rem 1rem; border-radius:60px; font-size:0.9rem;">🧩 理解技能与数值关系</span>
+                <span style="background:#f2deca; padding:0.3rem 1rem; border-radius:60px; font-size:0.9rem;">📚 积累术语与机制常识</span>
+            </div>
+            <p>建议把对照结果记录在笔记中，下次查询同类游戏时可以快速调用。</p>
+        </section>
+
+        <!-- 提示与FAQ摘要 -->
+        <section>
+            <h2>❓ 常见检索点 · FAQ 摘要</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <span class="faq-q">Q：捕鱼游戏里的“倍率”房间怎么理解？</span>
+                    <span class="faq-a">A：倍率房间一般指炮台最小与最大射击倍率范围，例如 10-100 倍。鱼种分值固定，倍率影响单发消耗与命中鱼后的金币获得量，适合不同风险偏好的玩家。</span>
+                </div>
+                <div class="faq-item">
+                    <span class="faq-q">Q：为什么不同平台“同一种鱼”分数不一样？</span>
+                    <span class="faq-a">A：因为各平台独立设计鱼种分值表，部分版本会提高稀有鱼分值、降低普通鱼基础分。查询时建议对照分值表而非仅凭记忆。</span>
+                </div>
+                <div class="faq-item">
+                    <span class="faq-q">Q：特殊技能（冰冻/锁定）有冷却吗？</span>
+                    <span class="faq-a">A：多数技能有冷却时间（30~90秒）或使用次数限制，部分版本可积攒能量释放。具体冷却数值在技能说明或帮助文档里可以查到。</span>
+                </div>
+                <div class="faq-item">
+                    <span class="faq-q">Q：有没有汇总的术语对照表？</span>
+                    <span class="faq-a">A：许多游戏百科站收录了捕鱼游戏术语，例如“炮台倍率×鱼分值=单发收益”“技能触发帧”等。你可以通过 <a href="https://zh-fishgame.com" style="color:#b9723a;text-decoration:underline;font-weight:500;">捕鱼游戏</a> 的延伸阅读板块找到分类索引。</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 底部链接（非强制点击，自然分布） -->
+        <div class="bottom-links">
+            <a href="https://zh-fishgame.com">捕鱼游戏</a>
+            <a href="https://zh-fishgame.com">捕鱼游戏</a>
+            <a href="https://zh-fishgame.com">捕鱼游戏</a>
+            <a href="https://zh-fishgame.com">捕鱼游戏</a>
+        </div>
+
+        <!-- 附加提示区 -->
+        <div style="background:#f8ede1; border-radius:40px; padding:1.2rem 1.6rem; margin:2rem 0 0.5rem;">
+            <p style="font-size:0.95rem; color:#4f3927;">📌 提示：以上内容基于日常查询与延伸阅读整理，不构成任何操作建议。各平台规则可能随时更新，请以实际页面说明为准。</p>
+        </div>
+
+        <div class="footnote">
+            <span>资料索引 · 开放对照 · 内容仅供学习参考</span>
+        </div>
+
+    </div>
+</body>
+</html>
